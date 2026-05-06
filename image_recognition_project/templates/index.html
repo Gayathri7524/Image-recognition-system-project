@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blur Image Recognition</title>
+</head>
+<body>
+    <h2>Upload Image</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    {% if image_path %}
+        <h3>Uploaded Image</h3>
+        <img src="{{ image_path }}" width="300">
+
+    {% endif %}  
+</body>
+</html>
+
+
+<h2>Results</h2>
+
+<p><b>Image Quality:</b> {{ blur_status }}</p>
+<p><b>Blur Score:</b> {{ blur_value }}</p>
+
+<h3>Top Predictions:</h3>
+<ul>
+  {% for label, conf in results %}
+    <li>{{ label }} - {{ conf }}%</li>
+  {% endfor %}
+</ul>

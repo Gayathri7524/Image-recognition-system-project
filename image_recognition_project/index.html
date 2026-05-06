@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Recognition System</title>
+</head>
+<body>
+    <h2>Image Recognition using CNN</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <br><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h3>Prediction: {{ prediction }}</h3>
+    {% endif %}
+</body>
+</html>
+
+
+
+<h2>Results</h2>
+
+<p><b>Image Quality:</b> {{ blur_status }}</p>
+<p><b>Blur Score:</b> {{ blur_value }}</p>
+
+<h3>Top Predictions:</h3>
+<ul>
+  {% for label, conf in results %}
+    <li>{{ label }} - {{ conf }}%</li>
+  {% endfor %}
+</ul>

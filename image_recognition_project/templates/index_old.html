@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Recognition System</title>
+</head>
+<body style="text-align:center">
+
+<h2>Image Recognition System</h2>
+
+<form action="/predict" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <br><br>
+    <button type="submit">Predict</button>
+</form>
+
+{% if prediction %}
+    <h3>Prediction: {{ prediction }}</h3>
+    <img src="{{ image_path }}" width="200">
+{% endif %}
+
+</body>
+</html>
+
+
